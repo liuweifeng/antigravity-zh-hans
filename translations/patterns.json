@@ -1,5 +1,9 @@
 [
  {
+  "match": "^Models within this group: (.+)$",
+  "zh": "该组包含的模型：$1"
+ },
+ {
   "match": "^Google does not control the availability or functionality of third party developer tools\\. Your data from third party developer tools connected to your Antigravity instance may be shared with Google\\. Google will protect any such data in accordance with the Google Privacy Policy, found here:?\\s*(\\S*)$",
   "zh": "Google 不控制第三方开发者工具的可用性或功能。你从连接到 Antigravity 实例的第三方开发者工具产生的数据可能会与 Google 共享。Google 将依据 Google 隐私权政策保护此类数据，详见：$1"
  },

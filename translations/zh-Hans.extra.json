@@ -397,5 +397,7 @@
   "Platform Token": "平台令牌",
   "Dynatrace API token": "Dynatrace API 令牌",
   "Meshy API Key": "Meshy API 密钥",
-  "API key for Meshy 3D generation": "Meshy 3D 生成的 API 密钥"
+  "API key for Meshy 3D generation": "Meshy 3D 生成的 API 密钥",
+  "Change...": "更改…",
+  "Change…": "更改…"
 }
