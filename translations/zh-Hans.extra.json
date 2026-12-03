@@ -430,5 +430,13 @@
   "% left": "% 可用",
   "For most deep reasoning and complex problems": "适用于大多数深度推理和复杂问题",
   "For your hardest, long-horizon tasks": "适用于最困难、耗时较长的任务",
-  "For speed and efficiency in execution tasks": "适用于追求速度和效率的执行类任务"
+  "For speed and efficiency in execution tasks": "适用于追求速度和效率的执行类任务",
+  "Run until the specified goal is completely finished.": "一直运行，直到指定的目标完全完成。",
+  "Compact the conversation now (summarize history to free up the context window).": "立即压缩对话（总结历史以释放上下文窗口）。",
+  "Run an instruction on a recurring schedule or as a one-time timer.": "按周期计划运行指令，或作为一次性定时器运行。",
+  "Invoke a browser agent for web tasks.": "调用浏览器智能体处理网页任务。",
+  "Plan carefully before executing a task.": "执行任务前先仔细规划。",
+  "Interview me to align on a plan.": "通过提问与我确认方案。",
+  "Invoke a team of agents to autonomously tackle large projects.": "调用智能体团队自主处理大型项目。",
+  "Reflect on recent successes or corrections to capture reusable skills or rules.": "回顾近期的成功与纠正，沉淀可复用的技能或规则。"
 }
