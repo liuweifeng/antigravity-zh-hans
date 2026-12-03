@@ -17,7 +17,7 @@ const patterns = fs.existsSync(patternsPath) ? JSON.parse(fs.readFileSync(patter
 
 const compact = {};
 for (const [en, zh] of Object.entries(dict)) {
-  if (en === zh || en.length > 400) continue;
+  if (en === zh || en.length > 2000) continue;
   compact[en] = zh;
 }
 

@@ -423,5 +423,9 @@
   "Set up remote automation in chat": "在对话中设置远程自动化",
   "Set up or change a remote automation in chat": "在对话中设置或更改远程自动化",
   "Describe what should run and when — the agent will ask any follow-up questions and configure the schedule for you.": "描述要运行什么、何时运行——智能体会追问必要的细节，并为你配置好计划。",
-  "Set up in chat": "在对话中设置"
+  "Set up in chat": "在对话中设置",
+  "You can change this in": "你可以随时在",
+  "later.": "中更改。",
+  "5h limit": "5 小时上限",
+  "% left": "% 可用"
 }
