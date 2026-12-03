@@ -20,6 +20,9 @@ node tools/patch.mjs --map translations/zh-Hans.json
 echo "== overlay =="
 node tools/overlay.mjs
 
+echo "== route guard =="
+node tools/check-routes.mjs
+
 echo "== syntax check =="
 for f in web/main.js web/page_agent_bundle.js web/page_facade_bundle.js; do
   node --check "$f" && echo "ok $f"

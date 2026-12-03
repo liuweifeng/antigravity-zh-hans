@@ -134,6 +134,7 @@ function placeholders(s) {
 
 // ---- pass 1: which values appear in logic contexts anywhere?
 const ambiguous = new Set();
+const stateValues = new Set();
 const parsed = new Map();
 for (const file of files) {
   const source = fs.readFileSync(path.join(srcDir, file), 'utf8');
@@ -147,6 +148,22 @@ for (const file of files) {
       const quasis = node.quasis.map((q) => q.value.cooked ?? '');
       const key = quasis.map((q, i) => (i < node.expressions.length ? q + `{${i}}` : q)).join('');
       if (templates[key]) parsed.get(file).tplHits.push({ start: node.start, end: node.end, key, node });
+    }
+    if (node.type === 'StringLiteral') {
+      const parent = ancestors[ancestors.length - 1];
+      if (parent?.type === 'ObjectProperty') {
+        const key = parent.key?.name ?? parent.key?.value;
+        if (typeof key === 'string') {
+          if (['activeScreen', 'screen', 'targetScreen', 'currentScreen', 'activeTab'].includes(key)) stateValues.add(node.value);
+          // PascalCase keys with a display-ish value are usually enum/route maps
+          if (/^[A-Z][A-Za-z0-9]+$/.test(key) && /\s/.test(node.value.trim())) stateValues.add(node.value);
+        }
+      }
+      if (parent?.type === 'AssignmentExpression' && parent.right === node) {
+        const left = parent.left;
+        const propName = left?.property?.name ?? left?.property?.value;
+        if (['activeScreen', 'screen', 'targetScreen', 'currentScreen', 'activeTab'].includes(propName)) stateValues.add(node.value);
+      }
     }
     const ctx = node.type === 'StringLiteral' ? contextOf(node, ancestors) : null;
     if (node.type === 'StringLiteral' && forceSet.has(node.value)) {
@@ -180,6 +197,7 @@ for (const [file, { source, hits, tplHits }] of parsed) {
   for (const h of hits) {
     if (tplRanges.some(([s, e]) => h.start >= s && h.end <= e)) continue;
     const zh = dict.get(h.value);
+    if (!h.forced && stateValues.has(h.value)) continue;
     if (!h.forced && !h.prop && ambiguous.has(h.value) && !forceAmbiguous && !allowSet.has(h.value)) {
       if (!skippedAmbiguous.includes(h.value)) skippedAmbiguous.push(h.value);
       continue;
