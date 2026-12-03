@@ -1,5 +1,13 @@
 [
  {
+  "match": "^Show (\\d+) breakdowns$",
+  "zh": "显示 $1 项明细"
+ },
+ {
+  "match": "^Show (\\d+) breakdown$",
+  "zh": "显示 $1 项明细"
+ },
+ {
   "match": "^Models within this group: (.+)$",
   "zh": "该组包含的模型：$1"
  },
