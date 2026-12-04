@@ -219,16 +219,18 @@ for (const [file, { source, hits, tplHits }] of parsed) {
       if (i % 2 === 0) segs.push(parts[i]);
       else order.push(Number(parts[i]));
     }
-    const expected = t.node.expressions.map((_, i) => i).join(',');
-    if (segs.length !== t.node.expressions.length + 1 || order.join(',') !== expected) {
+    // placeholders may be a strictly increasing subset of the original
+    // expressions: the omitted ones are dropped from the translated template
+    const asc = order.every((v, i) => v < t.node.expressions.length && (i === 0 || v > order[i - 1]));
+    if (segs.length !== order.length + 1 || !asc) {
       problems.push({ file, value: t.key, reason: 'template-placeholder-mismatch' });
       continue;
     }
     let built = '`';
     for (let i = 0; i < segs.length; i++) {
       built += segs[i].replace(/\\/g, '\\\\').replace(/`/g, '\\`').replace(/\$\{/g, '\\${');
-      if (i < t.node.expressions.length) {
-        const e = t.node.expressions[i];
+      if (i < order.length) {
+        const e = t.node.expressions[order[i]];
         built += '${' + source.slice(e.start, e.end) + '}';
       }
     }

@@ -71,5 +71,9 @@
  "this {0}": "此{0}",
  "{0} active conversations": "{0} 个活跃对话",
  "{0} archived conversations": "{0} 个已归档对话",
- "Welcome to {0}!": "欢迎使用 {0}！"
+ "Welcome to {0}!": "欢迎使用 {0}！",
+ "Manage {0} {1}.": "管理{0}文件夹。",
+ "Manage {0} {1} and settings.": "管理{0}文件夹与设置。",
+ "Manage {0} {1}, agent settings, and permissions.": "管理{0}文件夹、智能体设置与权限。",
+ "Manage {0} app settings.": "管理{0}应用设置。"
 }
