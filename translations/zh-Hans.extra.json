@@ -814,5 +814,7 @@
   "Browser tools are disabled in the Gemini app.": "Gemini 应用中浏览器工具已禁用。",
   "Falcon MCP server URL": "Falcon MCP 服务器 URL",
   "Your CrowdStrike Falcon MCP server URL": "你的 CrowdStrike Falcon MCP 服务器 URL",
-  "Server URL must be an HTTPS URL": "服务器 URL 必须是 HTTPS URL"
+  "Server URL must be an HTTPS URL": "服务器 URL 必须是 HTTPS URL",
+  "What should the agent do on each run? For example: summarize new bugs assigned to me and anything that changed overnight.": "智能体每次运行应做什么？例如：总结分配给我的新缺陷，以及夜间发生的变更。",
+  "at": "于"
 }
