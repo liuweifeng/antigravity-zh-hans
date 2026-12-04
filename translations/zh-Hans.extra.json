@@ -467,5 +467,17 @@
   "Folders": "文件夹",
   "The breakdown below shows token usage from customizations like rules, skills, and MCP. If a budget is exceeded, large rules are demoted to path pointers and large customizations are excluded automatically.": "下方明细展示规则、技能和 MCP 等自定义项占用的词元。超出预算时，较大的规则会降级为路径指针，较大的自定义项会自动排除。",
   "Mcp Tools": "MCP 工具",
-  " tokens (": " 词元（"
+  " tokens (": " 词元（",
+  "tokens (": "词元（",
+  " tokens)": " 词元)",
+  " tokens": " 词元",
+  " including ": "，含",
+  "Plugin: ": "插件：",
+  "project": "项目",
+  "projects": "项目",
+  "workspace": "工作区",
+  "workspaces": "工作区",
+  "Unlock the power of agent swarms.": "释放智能体集群的力量。",
+  "Settings for conversations outside of projects.": "项目之外对话的设置。",
+  "1 archived conversation": "1 个已归档对话"
 }
