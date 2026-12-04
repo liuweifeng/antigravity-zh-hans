@@ -818,5 +818,7 @@
   "What should the agent do on each run? For example: summarize new bugs assigned to me and anything that changed overnight.": "智能体每次运行应做什么？例如：总结分配给我的新缺陷，以及夜间发生的变更。",
   "at": "于",
   "your Google AI Studio key": "你的 Google AI Studio 密钥",
-  " to use Gemini models at API pricing for chats on this computer.": "，以便在此计算机上的对话中按 API 价格使用 Gemini 模型。"
+  " to use Gemini models at API pricing for chats on this computer.": "，以便在此计算机上的对话中按 API 价格使用 Gemini 模型。",
+  "Changes take effect after restarting Antigravity.": "重启 Antigravity 后生效。",
+  "Inactive — Restart Antigravity to start using your API key": "未启用 — 重启 Antigravity 以开始使用你的 API 密钥"
 }

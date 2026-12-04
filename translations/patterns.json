@@ -1,5 +1,9 @@
 [
  {
+  "match": "^Inactive — Restart (.+) to start using your API key$",
+  "zh": "未启用 — 重启 $1 以开始使用你的 API 密钥"
+ },
+ {
   "match": "^Show (\\d+) breakdowns$",
   "zh": "显示 $1 项明细"
  },

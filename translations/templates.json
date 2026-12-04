@@ -77,5 +77,6 @@
  "Manage {0} {1}, agent settings, and permissions.": "管理{0}文件夹、智能体设置与权限。",
  "Manage {0} app settings.": "管理{0}应用设置。",
  "Settings for conversations outside of {0}.": "不在{0}中的对话设置。",
- "Agent settings and permissions for conversations outside of {0}.": "不在{0}中的对话的智能体设置与权限。"
+ "Agent settings and permissions for conversations outside of {0}.": "不在{0}中的对话的智能体设置与权限。",
+ "Changes take effect after restarting {0}.": "重启{0}后生效。"
 }
