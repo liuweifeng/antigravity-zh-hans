@@ -816,5 +816,7 @@
   "Your CrowdStrike Falcon MCP server URL": "你的 CrowdStrike Falcon MCP 服务器 URL",
   "Server URL must be an HTTPS URL": "服务器 URL 必须是 HTTPS URL",
   "What should the agent do on each run? For example: summarize new bugs assigned to me and anything that changed overnight.": "智能体每次运行应做什么？例如：总结分配给我的新缺陷，以及夜间发生的变更。",
-  "at": "于"
+  "at": "于",
+  "your Google AI Studio key": "你的 Google AI Studio 密钥",
+  " to use Gemini models at API pricing for chats on this computer.": "，以便在此计算机上的对话中按 API 价格使用 Gemini 模型。"
 }
