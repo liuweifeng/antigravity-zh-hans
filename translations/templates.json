@@ -70,5 +70,6 @@
  "Updated {0}, {1}": "更新于 {0}，{1}",
  "this {0}": "此{0}",
  "{0} active conversations": "{0} 个活跃对话",
- "{0} archived conversations": "{0} 个已归档对话"
+ "{0} archived conversations": "{0} 个已归档对话",
+ "Welcome to {0}!": "欢迎使用 {0}！"
 }
