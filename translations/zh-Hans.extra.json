@@ -820,5 +820,7 @@
   "your Google AI Studio key": "你的 Google AI Studio 密钥",
   " to use Gemini models at API pricing for chats on this computer.": "，以便在此计算机上的对话中按 API 价格使用 Gemini 模型。",
   "Changes take effect after restarting Antigravity.": "重启 Antigravity 后生效。",
-  "Inactive — Restart Antigravity to start using your API key": "未启用 — 重启 Antigravity 以开始使用你的 API 密钥"
+  "Inactive — Restart Antigravity to start using your API key": "未启用 — 重启 Antigravity 以开始使用你的 API 密钥",
+  "Your plan": "你的方案",
+  "Your plan: ": "你的方案："
 }

@@ -78,5 +78,11 @@
  "Manage {0} app settings.": "管理{0}应用设置。",
  "Settings for conversations outside of {0}.": "不在{0}中的对话设置。",
  "Agent settings and permissions for conversations outside of {0}.": "不在{0}中的对话的智能体设置与权限。",
- "Changes take effect after restarting {0}.": "重启{0}后生效。"
+ "Changes take effect after restarting {0}.": "重启{0}后生效。",
+ "When toggled on, {0} collects usage data to help Google enhance performance and features.": "开启后，{0} 会收集使用数据，帮助 Google 改进性能和功能。",
+ "Receive product updates, tips, and promotions from Google {0} via email.": "通过电子邮件接收来自 Google {0} 的产品更新、技巧和推广信息。",
+ "Your plan: {0}": "你的方案：{0}",
+ "{0} Data": "{0}数据",
+ "Delete all {0} data": "删除所有{0}数据",
+ "Permanently delete your {0} conversations, projects, scheduled tasks, connected plugins and settings. Data in the desktop app and your Google account are not affected.": "永久删除这些对话、项目、定时任务、已连接的插件和设置。桌面应用和 Google 账户中的数据不受影响。"
 }
