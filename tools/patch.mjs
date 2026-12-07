@@ -19,6 +19,9 @@ let allowSet = new Set();
 if (allowPath && fs.existsSync(path.resolve(allowPath))) {
   allowSet = new Set(JSON.parse(fs.readFileSync(path.resolve(allowPath), 'utf8')));
 }
+const forceValuePath = path.resolve('translations/force-value.json');
+let forceValueSet = new Set();
+if (fs.existsSync(forceValuePath)) forceValueSet = new Set(JSON.parse(fs.readFileSync(forceValuePath, 'utf8')));
 const forcePath = getArg('--force-global', 'translations/force-global.json');
 let forceSet = new Set();
 if (forcePath && fs.existsSync(path.resolve(forcePath))) {
@@ -81,7 +84,8 @@ function contextOf(node, ancestors) {
   if (parent?.type === 'ExpressionStatement') return { presentation: false, logic: 'directive' };
   let prop = null;
   if (parent?.type === 'ObjectProperty') {
-    const key = parent.key?.name ?? parent.key?.value;
+    const key0 = parent.key?.name ?? parent.key?.value;
+    const key = key0;
     if (parent.key !== node && PRESENTATION_PROPS.has(key)) { presentation = true; prop = key; }
     else if (parent.key !== node && IDENT_PROPS.has(key)) return { presentation: false, logic: 'ident:' + key };
     else if (parent.key !== node && typeof key === 'string' && (key.startsWith('data-') || (key.startsWith('aria-') && !/^aria-(label|description|placeholder)$/.test(key)))) {
@@ -166,7 +170,8 @@ for (const file of files) {
       }
     }
     const ctx = node.type === 'StringLiteral' ? contextOf(node, ancestors) : null;
-    if (node.type === 'StringLiteral' && forceSet.has(node.value)) {
+    const inValueProp = node.type === 'StringLiteral' && forceValueSet.has(node.value) && ancestors.some((p) => p?.type === 'ObjectProperty' && (p.key?.name ?? p.key?.value) === 'value');
+    if (node.type === 'StringLiteral' && (forceSet.has(node.value) || inValueProp)) {
       const parent = ancestors[ancestors.length - 1];
       const isKey = parent?.type === 'ObjectProperty' && parent.key === node;
       if (!isKey) parsed.get(file).hits.push({ start: node.start, end: node.end, value: node.value, forced: true });
