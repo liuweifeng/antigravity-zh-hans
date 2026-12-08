@@ -1609,5 +1609,10 @@
   " collects usage data to help Google enhance performance and features.": " 会收集使用数据，帮助 Google 改进性能和功能。",
   " via email.": " 的产品更新、技巧和推广信息。",
   "hide snow": "隐藏雪花",
-  "Hidden": "已隐藏"
+  "Hidden": "已隐藏",
+  "Every command requires approval.": "每条命令都需要批准。",
+  "Run commands in sandbox; ask before sensitive operations.": "在沙箱中运行命令；敏感操作前先询问。",
+  "Ask before sensitive operations.": "敏感操作前先询问。",
+  "Automatically decide if commands run.": "自动决定是否运行命令。",
+  "Run all commands without restrictions.": "运行所有命令，不加限制。"
 }
