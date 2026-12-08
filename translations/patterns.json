@@ -1,5 +1,21 @@
 [
  {
+  "match": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) hours?, (\\d+) minutes?\\.?$",
+  "zh": "你的 5 小时限额已使用一部分，将在 $1 小时 $2 分钟后完全刷新。"
+ },
+ {
+  "match": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) hours?\\.?$",
+  "zh": "你的 5 小时限额已使用一部分，将在 $1 小时后完全刷新。"
+ },
+ {
+  "match": "^You have used some of your 5-hour limit, it will fully refresh in (\\d+) minutes?\\.?$",
+  "zh": "你的 5 小时限额已使用一部分，将在 $1 分钟后完全刷新。"
+ },
+ {
+  "match": "^You have used some of your (.+?) limit, it will fully refresh in (\\d+) hours?, (\\d+) minutes?\\.?$",
+  "zh": "你的 $1 限额已使用一部分，将在 $2 小时 $3 分钟后完全刷新。"
+ },
+ {
   "match": "^Inactive — Restart (.+) to start using your API key$",
   "zh": "未启用 — 重启 $1 以开始使用你的 API 密钥"
  },

@@ -1603,5 +1603,9 @@
   "Google Chat: ": "Google Chat： ",
   "Connect GitHub: ": "连接 GitHub： ",
   "GitHub: ": "GitHub： ",
-  "All changes since ": "自以下时间点以来的全部更改： "
+  "All changes since ": "自以下时间点以来的全部更改： ",
+  " will use your AI credits to fulfill model requests once you're out of model quota. ": " 会在模型配额用尽后使用 AI 额度来完成模型请求。",
+  " will always use your model quota first before using AI credits.": " 始终会先使用模型配额，再使用 AI 额度。",
+  " collects usage data to help Google enhance performance and features.": " 会收集使用数据，帮助 Google 改进性能和功能。",
+  " via email.": " 的产品更新、技巧和推广信息。"
 }
