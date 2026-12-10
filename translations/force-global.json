@@ -6,5 +6,12 @@
   "Models",
   "Browser",
   "Pin",
-  "Unpin"
+  "Unpin",
+  "d",
+  "h",
+  "m",
+  "w",
+  "mo",
+  "y",
+  "s"
 ]

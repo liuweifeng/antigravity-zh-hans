@@ -82,6 +82,7 @@ function contextOf(node, ancestors) {
   let presentation = false;
   const parent = ancestors[ancestors.length - 1];
   if (parent?.type === 'ExpressionStatement') return { presentation: false, logic: 'directive' };
+  if (parent?.type === 'BinaryExpression' && parent.operator === '+' && /[\u4e00-\u9fff]/.test(v) && v.length <= 4) return { presentation: true, logic: null, prop: '+' };
   let prop = null;
   if (parent?.type === 'ObjectProperty') {
     const key0 = parent.key?.name ?? parent.key?.value;
@@ -202,7 +203,7 @@ for (const [file, { source, hits, tplHits }] of parsed) {
   for (const h of hits) {
     if (tplRanges.some(([s, e]) => h.start >= s && h.end <= e)) continue;
     const zh = dict.get(h.value);
-    if (!h.forced && stateValues.has(h.value)) continue;
+    if (!h.forced && !h.prop && stateValues.has(h.value)) continue;
     if (!h.forced && !h.prop && ambiguous.has(h.value) && !forceAmbiguous && !allowSet.has(h.value)) {
       if (!skippedAmbiguous.includes(h.value)) skippedAmbiguous.push(h.value);
       continue;
