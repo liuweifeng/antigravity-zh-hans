@@ -29,9 +29,13 @@ const overlayJs = `(function () {
   var pending = new Set();
   var scheduled = false;
 
+  var CODE_CLASS = /(?:^|[\s_-])(shiki|hljs|prism|monaco|cm-editor|cm-line|line-content|token-line|view-line|view-lines|diff-line|code-line|source-line)/i;
+
   function skipped(el) {
     for (var n = el; n; n = n.parentElement) {
       if (SKIP_TAGS[n.tagName]) return true;
+      if (typeof n.className === 'string' && CODE_CLASS.test(n.className)) return true;
+      if (n.getAttribute && n.getAttribute('data-testid') && /code|editor|source|diff/i.test(n.getAttribute('data-testid'))) return true;
       if (n.isContentEditable) return true;
       if (n.dataset && n.dataset.zhSkip !== undefined) return true;
       if (n.classList && (n.classList.contains('monaco-editor') || n.classList.contains('cm-editor'))) return true;
