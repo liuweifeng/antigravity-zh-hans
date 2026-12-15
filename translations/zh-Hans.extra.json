@@ -1738,5 +1738,7 @@
   "Client streaming is not supported": "不支持客户端流式传输",
   "Signed in to Gemini Enterprise": "已登录 Gemini Enterprise",
   "Signed in with Google": "已使用 Google 登录",
-  "You can close this tab and return to your IDE.": "你可以关闭此标签页并返回 IDE。"
+  "You can close this tab and return to your IDE.": "你可以关闭此标签页并返回 IDE。",
+  "Floating chat input": "浮动聊天输入框",
+  "Show a floating input bar at the bottom when the side panel is maximized.": "侧边面板最大化时，在底部显示浮动输入框。"
 }
