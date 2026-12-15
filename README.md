@@ -2,7 +2,7 @@
 
 给 [Antigravity](https://antigravity.google)（Google 的智能体桌面应用，macOS）做简体中文界面的工具链与译文。
 
-当前针对 2.40.1。仅适配最新版本，旧版本不再单独维护。升级后请先更新此处的版本号。
+当前针对 2.41.1。仅适配最新版本，旧版本不再单独维护。升级后请先更新此处的版本号。
 
 ## Antigravity 没有语言包
 
@@ -96,6 +96,16 @@ rsync -a --delete web/ "$HOME/Library/Application Support/Antigravity/zh-web/"
 少数值既是显示文案又是路由/枚举键（例如 `Customizations`、`Projects`），默认跳过；
 确认安全后加入 `translations/allow-presentation.json` 即可只翻译展示位置。
 
+### 官方 i18n（2.41+）
+
+2.41 起 bundle 自带 `i18n/*.json`（含完整官方 `zh-CN.json`，6957 条），但由 `enable-i18n` 特性开关控制。
+`tools/overlay.mjs` 在构建时会：
+
+- 在 `main.js` 顶部注入 `__APP_CONFIG__.locale = "zh-CN"`；
+- 把 `enabled:MQe(` 改成 `enabled:!0||MQe(`，强制打开。
+
+这样官方中文词典直接驱动界面；下面这套覆盖层退为补漏（服务端下发的文案、插件市场、原生菜单等）。
+
 ### 服务端文案与运行时覆盖层
 
 设置页的导航项、部分设置说明、人设文案和公告来自 Go 的 `language_server`（协议下发），
@@ -129,7 +139,7 @@ Swarm 看板不是主 UI 的一部分，而是语言服务器解压到
 `chrome-devtools-mcp` 的 unpacked 目录），并把替换前的文件备份为 `app.asar.orig`；
 `uninstall.sh` 会一起还原。应用升级后 asar 变回英文，重跑一次即可。
 
-## 覆盖率（2.40.1）
+## 覆盖率（2.41.1）
 
 - 译文表 8227 条；实际替换 9756 处 / 7146 条不同字符串。
 - 运行时覆盖层约 7000 条，正则规则 16 条（配额、模型分组、免责声明等动态句子）。

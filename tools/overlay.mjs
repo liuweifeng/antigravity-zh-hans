@@ -126,12 +126,23 @@ const overlayJs = `(function () {
 fs.writeFileSync(path.join(webDir, 'zh-dict.js'), `window.__ZH_DICT__=${JSON.stringify(compact)};\n`);
 fs.writeFileSync(path.join(webDir, 'zh-overlay.js'), overlayJs);
 
+
 const MARK = '/* zh-overlay */';
 const mainPath = path.join(webDir, 'main.js');
 fs.chmodSync(mainPath, 0o644);
 let main = fs.readFileSync(mainPath, 'utf8');
 const markerAt = main.indexOf(MARK);
 if (markerAt !== -1) main = main.slice(0, markerAt);
+// 2.41+ ships official chrome.i18n catalogs (i18n/zh-CN.json) gated by the
+// enable-i18n flag. Force the flag on and pick zh-CN so the native catalog
+// drives the UI; the overlay below only fills server-side leftovers.
+const I18N_MARK = '/* zh-i18n */';
+if (!main.includes(I18N_MARK)) {
+  main = main.replace("(function(){'use strict';", `(function(){'use strict';${I18N_MARK}window.__APP_CONFIG__=Object.assign({},window.__APP_CONFIG__,{locale:"zh-CN"});`);
+  main = main.split('enabled:MQe(').join('enabled:!0||MQe(');
+}
+
+
 fs.writeFileSync(mainPath, `${main}\n${MARK}\nwindow.__ZH_DICT__=${JSON.stringify(compact)};\n${overlayJs}`);
 
 console.log(`overlay: ${Object.keys(compact).length} entries, ${patterns.length} patterns -> web/main.js + zh-overlay.js`);
