@@ -1740,5 +1740,6 @@
   "Signed in with Google": "已使用 Google 登录",
   "You can close this tab and return to your IDE.": "你可以关闭此标签页并返回 IDE。",
   "Floating chat input": "浮动聊天输入框",
-  "Show a floating input bar at the bottom when the side panel is maximized.": "侧边面板最大化时，在底部显示浮动输入框。"
+  "Show a floating input bar at the bottom when the side panel is maximized.": "侧边面板最大化时，在底部显示浮动输入框。",
+  "Clear history, cookies and site data from the built-in browser, or manage cookies for each site.": "清除内置浏览器中的历史记录、Cookie 和网站数据，或管理每个网站的 Cookie。"
 }

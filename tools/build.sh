@@ -20,6 +20,9 @@ node tools/patch.mjs --map translations/zh-Hans.json
 echo "== overlay =="
 node tools/overlay.mjs
 
+echo "== i18n fill =="
+node tools/fill-i18n.mjs
+
 echo "== route guard =="
 node tools/check-routes.mjs
 
